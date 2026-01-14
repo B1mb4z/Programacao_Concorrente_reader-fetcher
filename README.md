@@ -1,18 +1,16 @@
-## Getting Started
+Sistema de Busca Paralela em Ficheiros
+Este projeto implementa um sistema de busca paralela de nomes em múltiplos ficheiros utilizando threads em Java. O sistema consiste em produtores que leem ficheiros e consumidores que procuram um nome específico.
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Componentes principais:
+Buffer: Gerencia uma fila compartilhada entre produtores e consumidores com sincronização para controle de acesso concorrente.
 
-## Folder Structure
+Produtor: Lê linhas de um ficheiro e coloca cada item (nome, ficheiro, número da linha) no buffer.
 
-The workspace contains two folders by default, where:
+Consumidor: Retira itens do buffer e procura pelo nome alvo, parando o sistema quando encontra.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+Item: Representa uma entrada com nome, ficheiro de origem e número da linha.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Main: Inicia 9 produtores (um por ficheiro) e 3 consumidores para buscar um nome específico.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+Funcionamento:
+Os produtores leem ficheiros simultaneamente enquanto os consumidores processam os itens. Quando um consumidor encontra o nome, ativa um sinal de parada que interrompe todos os threads. O buffer tem capacidade máxima de 20 itens para controle de memóri
